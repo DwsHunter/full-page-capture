@@ -6,6 +6,8 @@
 
   const ROOT_ID = '__clean_capture_root__';
   const WIN = document.scrollingElement || document.documentElement;
+  // Viewport size comes from WIN, not <html>: in quirks mode (no <!doctype>) the scrolling element is
+  // <body>, and <html>.clientHeight is the full content height instead of the viewport height.
   // Content-area selectors for apps whose layout needs a hint, checked before the generic heuristics.
   // Add an entry here when an app's content area isn't found by <main> / the largest-scroller rule.
   const KNOWN_CONTENT_AREAS = [
@@ -131,7 +133,7 @@
   }
 
   function windowScrolls() {
-    return WIN.scrollHeight > document.documentElement.clientHeight + 1;
+    return WIN.scrollHeight > WIN.clientHeight + 1;
   }
 
   function isElementScroller(e) {
@@ -164,8 +166,7 @@
   // Visible client box of the scroller, in viewport CSS px.
   function viewRect(S) {
     if (isWindow(S)) {
-      const de = document.documentElement;
-      return { left: 0, top: 0, width: de.clientWidth, height: de.clientHeight, innerTop: 0 };
+      return { left: 0, top: 0, width: WIN.clientWidth, height: WIN.clientHeight, innerTop: 0 };
     }
     const r = S.getBoundingClientRect();
     const innerTop = r.top + S.clientTop;
@@ -173,7 +174,7 @@
     const top = Math.max(innerTop, 0);
     const bottom = Math.min(innerTop + S.clientHeight, innerHeight);
     const left = Math.max(innerLeft, 0);
-    const right = Math.min(innerLeft + S.clientWidth, document.documentElement.clientWidth);
+    const right = Math.min(innerLeft + S.clientWidth, WIN.clientWidth);
     return { left, top, width: right - left, height: bottom - top, innerTop };
   }
 
@@ -300,7 +301,7 @@
 
   // Quick pass through the whole scroller so lazily rendered content (charts, panels, images) loads first.
   async function preload(S, settings) {
-    const clientH = () => (isWindow(S) ? document.documentElement.clientHeight : S.clientHeight);
+    const clientH = () => (isWindow(S) ? WIN.clientHeight : S.clientHeight);
     const step = Math.max(200, clientH() * 0.9);
     let y = 0;
     for (let i = 0; i < 400; i++) {
@@ -377,7 +378,7 @@
         // The final strip takes everything left: at 125%/175% the browser can stop the maximum scroll a
         // fraction of a pixel short, and that sliver must not be dropped.
         const limit = first + v.height;
-        const maxScroll = S.scrollHeight - (isWindow(S) ? document.documentElement.clientHeight : S.clientHeight);
+        const maxScroll = S.scrollHeight - (isWindow(S) ? WIN.clientHeight : S.clientHeight);
         const atEnd = S.scrollTop >= maxScroll - 1;
         const end = (limit >= g.height - 1 || atEnd) ? Math.min(g.height, limit + 1) : limit - 1;
         if (end - start < 0.01) {

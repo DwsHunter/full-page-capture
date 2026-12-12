@@ -238,6 +238,8 @@ async function capture(browser, dpr, { name, page: file, target, drive, expectAb
 const scenarios = [
   { name: 'inner scroll container, auto → <main>', page: 'inner.html', target: '#dash', drive: (p, run) => run('auto') },
   { name: 'window scroll, auto → whole page', page: 'window.html', target: 'document', drive: (p, run) => run('auto') },
+  // No <!doctype>: in quirks mode <html>.clientHeight is the content height, not the viewport.
+  { name: 'quirks-mode page, auto → whole page', page: 'quirks.html', target: 'document', drive: (p, run) => run('auto') },
   { name: 'window scroll, auto → known app content area', page: 'window.html?known', target: '#dash', drive: (p, run) => run('auto') },
   // Without the stuck-marker guard this takes ~75 s (every step waits for the full timeout).
   { name: 'never-clearing loading marker is skipped', page: 'window.html?stuck', target: 'document', maxSeconds: 25, drive: (p, run) => run('auto') },
