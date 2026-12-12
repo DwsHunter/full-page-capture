@@ -320,6 +320,13 @@ for (const dpr of DPRS) {
     const ok = !errors.length && v.dl.length === 1 && /^CleanCaptures\/Demo report 1_\d{4}-\d\d-\d\d_\d{6}\.pdf$/.test(v.dl[0].filename) && v.dl[0].head === '%PDF-1.4';
     record('viewer auto-saves PDF with a safe file name', ok, ok ? v.dl[0].filename : JSON.stringify({ errors, v }));
 
+    // Reloading the preview tab (or restoring the browser session) must not download the files again.
+    await page.reload();
+    await page.waitForFunction(() => document.getElementById('title').textContent !== 'Loading…');
+    await sleep(1500);
+    const again = await page.evaluate(() => window.__dl.length);
+    record('viewer does not auto-save again on reload', again === 0 && !errors.length, again ? `${again} new download(s)` : errors.join('; '));
+
     // Popup: renders settings and sends the right start message.
     const popup = await browser.newPage();
     const perr = [];

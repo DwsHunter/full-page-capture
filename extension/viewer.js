@@ -100,6 +100,12 @@ if (!rec) {
     }
   });
 
-  if (settings.alsoPng) save(rec.blob, 'png', settings, rec).catch(() => {});
-  if (settings.pdfAuto) await savePdf();
+  // Auto-save once per capture: reloading this tab or restoring the browser session must not
+  // download the files again (sessionStorage survives both).
+  const autoKey = `autosaved:${id}`;
+  if (!sessionStorage.getItem(autoKey)) {
+    sessionStorage.setItem(autoKey, '1');
+    if (settings.alsoPng) save(rec.blob, 'png', settings, rec).catch(() => {});
+    if (settings.pdfAuto) await savePdf();
+  }
 }
