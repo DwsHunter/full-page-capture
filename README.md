@@ -27,6 +27,16 @@ This extension handles all three, on any site.
 
 ---
 
+## What's New
+
+- **Old-style pages capture fully.** Pages without a `<!doctype>` (quirks mode) used to come out with most of the content missing; they are now captured top to bottom.
+- **One PDF per capture.** Reloading or restoring the preview tab no longer saves the PDF a second time.
+- **Development setup.** The Node.js requirement now says 22.17+ or 24+, and `.gitignore` is back.
+
+Details in [CHANGELOG.md](CHANGELOG.md).
+
+---
+
 ## Features
 
 - **Whole page, one file.** It scrolls the real scroll container (the window or an inner panel) and stitches the strips together.

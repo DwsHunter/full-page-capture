@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- Pages without a `<!doctype>` (quirks mode) were captured with most of the content missing: the viewport height was read from `<html>`, which spans the whole document in quirks mode. It is now read from the real scrolling element.
+- Reloading or restoring the preview tab saved the PDF again. The automatic save now happens once per capture.
+- Node.js requirement corrected to 22.17+ or 24+ (what the pinned test tools need), not 20+.
+- `.gitignore` restored (`node_modules`, `dist`, test output).
+
 ## [1.0.0] - 2026-09-30
 
 ### Added
