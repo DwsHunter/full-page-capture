@@ -5,7 +5,7 @@ Step-by-step guide: first push to both hosts, recommended settings, and cutting 
 ## 0. Before the first push
 
 - `LICENSE` names the copyright holder as **BB**. Change it if you want your full name or an organisation.
-- Optional local check. Needs Node 20+; the end-to-end tests need Linux or WSL, and CI runs them anyway:
+- Optional local check. Needs Node 22.17+ or 24+; the end-to-end tests need Linux or WSL, and CI runs them anyway:
   ```bash
   npm ci && npm run check && npm test
   ```

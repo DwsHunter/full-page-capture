@@ -190,7 +190,7 @@ The extension makes no network requests and uses no remote code or analytics. Th
 
 ## Development
 
-Requirements: Node.js 20+ (22 recommended). The end-to-end tests use a bundled headless Chromium (Linux x64, e.g. WSL or CI). On other systems, set `CHROME_PATH`.
+Requirements: Node.js 22.17+ or 24+ (required by the pinned puppeteer-core and @sparticuz/chromium). The end-to-end tests use a bundled headless Chromium (Linux x64, e.g. WSL or CI). On other systems, set `CHROME_PATH`.
 
 ```bash
 npm ci
